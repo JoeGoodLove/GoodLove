@@ -1,0 +1,33 @@
+// ─── PAGE SHELL ──────────────────────────────────────────────────────────────
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── CENTERED WRAPPER ────────────────────────────────────────────────────────
+
+.wrap {
+  margin: 0 auto;
+  width: max(65.55vw, 1180px);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media all and (max-width: 1280px) {
+  .wrap{
+    width: 1024px;
+  }
+}
+@media all and (max-width: 1024px) {
+  .wrap{
+    width: 100%;
+  }
+}

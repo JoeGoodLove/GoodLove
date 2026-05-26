@@ -1,0 +1,80 @@
+.font-italic{
+    font-style: italic;
+}
+.tac{
+    text-align: center;
+}
+p{
+    .font-italic{
+        font-family: var(--font-family-serif);
+        font-weight: 500;
+    }
+}
+.title-1,.title-2,.title-3,.title-4,.title-5{
+    font-family: var(--font-family-serif);
+    line-height: 115%;
+    color: var(--color-text-title);
+}
+.title-1{
+    font-size: var(--size-96);
+}
+.title-2{
+    font-size: var(--size-72);
+}
+.title-3{
+    font-size: var(--size-56);
+}
+.title-4{
+    font-size: var(--size-48);
+}
+.title-5{
+    font-size: var(--size-36);
+    font-weight: 500;
+}
+.title-6{
+    font-family: var(--font-family);
+    line-height: 110%;
+    color: var(--color-primary);
+    font-size: var(--size-20);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+@media all and (max-width: 1024px) {
+    .title-1{
+        font-size: 72px;
+    }
+    .title-2{
+        font-size: 64px;
+    }
+    .title-3{
+        font-size: 48px;
+    }
+    .title-4{
+        font-size: 42px;
+    }
+    
+    .title-5{
+        font-size: 32px;
+    }
+}
+@media all and (max-width: 660px) {
+    .title-1{
+        font-size: 56px;
+    }
+    .title-2{
+        font-size: 48px;
+    }
+    .title-3{
+        font-size: 42px;
+    }
+    .title-4{
+        font-size: 36px;
+    }
+}
+@media all and (max-width: 380px) {
+    .title-2{
+        font-size: 42px;
+    }
+}

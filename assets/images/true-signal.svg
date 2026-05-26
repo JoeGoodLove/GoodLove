@@ -1,0 +1,20 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4657_18861)">
+<rect width="36" height="36" rx="1" fill="#FDC057"/>
+<circle cx="18.0008" cy="18" r="18" fill="white"/>
+<path opacity="0.5" d="M0.000793457 0H36.0008V36L0.000793457 0Z" fill="#F79C00"/>
+<circle cx="18" cy="18" r="18" fill="#FBCD80"/>
+<circle cx="18" cy="17.9999" r="15.4286" fill="#F79C00"/>
+<circle cx="18.0005" cy="17.9996" r="12.8571" fill="#FBCD80"/>
+<circle cx="18.0004" cy="18.0004" r="10.2857" fill="#F79C00"/>
+<circle cx="18.0003" cy="18.0003" r="7.71429" fill="#FBCD80"/>
+<circle cx="18.0002" cy="18.0003" r="5.14286" fill="#F79C00"/>
+<circle cx="18.0001" cy="18.0001" r="2.57143" fill="white"/>
+<path d="M30.7287 30.7281C23.6993 37.7575 12.3023 37.7574 5.27287 30.7281C-1.75657 23.6986 -1.75657 12.3017 5.27287 5.27222L30.7287 30.7281Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_4657_18861">
+<rect width="36" height="36" rx="1" fill="white"/>
+</clipPath>
+</defs>
+</svg>

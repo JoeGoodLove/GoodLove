@@ -1,0 +1,183 @@
+// ─── FONTS ───────────────────────────────────────────────────────────────────
+
+@font-face {
+  font-family: 'Romie';
+  src: url('../fonts/Romie-Regular.woff2') format('woff2'),
+       url('../fonts/Romie-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Romie';
+  src: url('../fonts/Romie-Italic.woff2') format('woff2'),
+       url('../fonts/Romie-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Romie';
+  src: url('../fonts/Romie-Medium.woff2') format('woff2'),
+       url('../fonts/Romie-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Romie';
+  src: url('../fonts/Romie-MediumItalic.woff2') format('woff2'),
+       url('../fonts/Romie-MediumItalic.woff') format('woff');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Romie';
+  src: url('../fonts/Romie-BoldItalic.woff2') format('woff2'),
+       url('../fonts/Romie-BoldItalic.woff') format('woff');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BureauSans';
+  src: url('../fonts/STKBureauSans-Book.woff2') format('woff2'),
+       url('../fonts/STKBureauSans-Book.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BureauSans';
+  src: url('../fonts/STKBureauSans-SemiBold.woff2') format('woff2'),
+       url('../fonts/STKBureauSans-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+
+  // ─── Colors ────────────────────────────────────────────────────────────────
+  --color-primary: #FB5F4F;
+  --color-text-title: #000;
+  --color-text: #051918;
+  --color-page-bg: #fff;
+  --color-border:#CFD2D1;
+  --color-green-dark: #0F1C19;
+  --color-pink-light: #FFF2F1;
+  --color-gray-bg: #F8F8F8;
+  --color-purple: #A893F4;
+  --color-purple-bg:#ECEAFC;
+  --color-yellow:#F79C00;
+  --color-yellow-bg:#FFF7E9;
+  --color-blue:#1C89CB;
+  --color-blue-bg:#EBF5F9;
+  --color-green:#009777;
+  --color-green-bg:#EAF9F0;
+
+
+
+  // ─── Border radius ─────────────────────────────────────────────────────────
+  --radius-pill: 999px;
+  --radius-card: 6px; // from Figma
+
+  // ─── Fonts ─────────────────────────────────────────────────────────────────
+  --font-family: "BureauSans", sans-serif; // primary font from Figma
+  --font-family-serif: "Romie", serif;
+
+  // ─── Fluid size scale ──────────────────────────────────────────────────────
+  --size-16: max(0.88vw, 16px);
+  --size-20: max(1.11vw, 20px);
+  --size-22: max(1.22vw, 22px);
+  --size-24: max(1.33vw, 24px);
+  --size-25: max(1.38vw, 25px);
+  --size-28: max(1.55vw, 28px);
+  --size-30: max(1.66vw, 30px);
+  --size-32: max(1.77vw, 32px);
+  --size-36: max(2vw, 36px);
+  --size-48: max(2.66vw, 48px);
+  --size-56: max(3.11vw, 56px);
+  --size-64: max(3.55vw, 64px);
+  --size-68: max(3.77vw, 68px);
+  --size-72: max(4vw, 72px);
+  --size-80: max(4.44vw, 80px);
+  --size-82: max(4.55vw, 82px);
+  --size-96: max(5.33vw, 96px);
+  --size-128: max(7.11vw, 128px);
+  --size-200: max(11.11vw, 200px);
+  --size-224: max(12.44vw, 224px);
+  --size-240: max(13.33vw, 240px);
+  --size-268: max(14.88vw, 268px);
+  --size-364: max(20.02vw, 364px);
+
+}
+
+html, body {
+  font-family: var(--font-family);
+  font-size: var(--size-20);
+  color: var(--color-text);
+  background-color: var(--color-page-bg);
+}
+
+// ─── ICON SYSTEM (CSS mask-based) ────────────────────────────────────────────
+// Usage: <i class="icon icon-{name}" aria-hidden="true"></i>
+// Color: set `color` on the icon or any ancestor
+// Size:  set `width` + `height` on the icon element
+
+.icon {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+// Inlined as data URIs so icons work when opened via file:// without a server
+
+$icon-arrow: "data:image/svg+xml,<svg width='25' height='22' viewBox='0 0 25 22' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1.302e-07 10.9184C1.45411e-07 9.64291 1.02041 8.57148 2.7551 8.57148C6.63265 8.57148 6.63265 10.4592 22.5 10.4592C15.5612 7.90822 11.7857 4.23475 11.7857 2.14291C11.7857 0.714342 12.8061 5.35585e-05 13.8776 5.35712e-05C16.9898 5.36084e-05 16.8367 7.65312 25 10.8674L25 10.9694C16.8367 14.1837 16.9898 21.8368 13.8776 21.8368C12.8061 21.8368 11.7857 21.1225 11.7857 19.6939C11.7857 17.6021 15.5612 13.9286 22.5 11.3776C6.63265 11.3776 6.63265 13.2654 2.7551 13.2654C0.969387 13.2654 1.15598e-07 12.1429 1.302e-07 10.9184Z' fill='white'/></svg>";
+
+$icon-instagram: "data:image/svg+xml,<svg width='23' height='22' viewBox='0 0 23 22' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M17.0152 0L5.67944 0C2.54773 0 0 2.54848 0 5.68111L0 16.0548C0 19.1874 2.54773 21.7359 5.67944 21.7359H17.0152C20.1469 21.7359 22.6947 19.1874 22.6947 16.0548V5.68111C22.6947 2.54848 20.1469 0 17.0152 0ZM2.00353 5.68111C2.00353 3.65389 3.65281 2.00411 5.67944 2.00411L17.0152 2.00411C19.0418 2.00411 20.6911 3.65389 20.6911 5.68111V16.0548C20.6911 18.082 19.0418 19.7318 17.0152 19.7318H5.67944C3.65281 19.7318 2.00353 18.082 2.00353 16.0548L2.00353 5.68111Z' fill='white'/><path d='M11.3474 16.1513C14.2596 16.1513 16.6302 13.7813 16.6302 10.8669C16.6302 7.95253 14.2609 5.58252 11.3474 5.58252C8.43384 5.58252 6.06451 7.95253 6.06451 10.8669C6.06451 13.7813 8.43384 16.1513 11.3474 16.1513ZM11.3474 7.58792C13.1558 7.58792 14.6267 9.05923 14.6267 10.8682C14.6267 12.6772 13.1558 14.1485 11.3474 14.1485C9.53892 14.1485 8.06804 12.6772 8.06804 10.8682C8.06804 9.05923 9.53892 7.58792 11.3474 7.58792Z' fill='white'/><path d='M17.1192 6.436C17.9034 6.436 18.5426 5.79792 18.5426 5.01219C18.5426 4.22646 17.9047 3.58838 17.1192 3.58838C16.3337 3.58838 15.6958 4.22646 15.6958 5.01219C15.6958 5.79792 16.3337 6.436 17.1192 6.436Z' fill='white'/></svg>";
+
+$icon-linkedin: "data:image/svg+xml,<svg width='23' height='22' viewBox='0 0 23 22' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0.772402 4.30101C0.256542 3.82205 0 3.2292 0 2.5238C0 1.8184 0.257914 1.19945 0.772402 0.719122C1.28826 0.240164 1.9523 0 2.76588 0C3.57945 0 4.21743 0.240164 4.73192 0.719122C5.24778 1.19808 5.50432 1.80056 5.50432 2.5238C5.50432 3.24704 5.24641 3.82205 4.73192 4.30101C4.21606 4.77997 3.56162 5.02013 2.76588 5.02013C1.97013 5.02013 1.28826 4.77997 0.772402 4.30101ZM5.07079 7.0485L5.07079 21.7329H0.432157L0.432157 7.0485H5.07079Z' fill='%23FEFFFC'/><path d='M20.5123 8.4989C21.5234 9.5968 22.0283 11.1037 22.0283 13.0222V21.4733H17.6229V13.6179C17.6229 12.6503 17.3719 11.8983 16.8711 11.363C16.3703 10.8278 15.6953 10.5588 14.8502 10.5588C14.005 10.5588 13.33 10.8264 12.8292 11.363C12.3285 11.8983 12.0774 12.6503 12.0774 13.6179V21.4733H7.64597L7.64597 7.00713H12.0774V8.9257C12.526 8.28618 13.1311 7.78116 13.8912 7.40924C14.6512 7.03733 15.506 6.85205 16.4567 6.85205C18.1498 6.85205 19.5025 7.401 20.5123 8.49752V8.4989Z' fill='%23FEFFFC'/></svg>";
+
+.icon-arrow {
+  -webkit-mask-image: url($icon-arrow);
+  mask-image: url($icon-arrow);
+}
+
+.icon-instagram {
+  -webkit-mask-image: url($icon-instagram);
+  mask-image: url($icon-instagram);
+}
+
+.icon-linkedin {
+  -webkit-mask-image: url($icon-linkedin);
+  mask-image: url($icon-linkedin);
+}
+
+// ─── VISIBILITY UTILITIES ────────────────────────────────────────────────────
+
+@media all and (min-width: 769px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+@media all and (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}

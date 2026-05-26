@@ -1,0 +1,730 @@
+.section-hero{
+  text-align: center;
+  padding: var(--size-128) 32px;
+  .logo-wrap{
+    margin: 0 auto var(--size-128);
+    width: var(--size-200);
+    a{
+      display: block;
+    }
+    &_img{
+      display: block;
+      width: 100%;
+    }
+  }
+  .title-1,p{
+    &:not(:last-child){
+      margin-bottom: var(--size-32);
+    }
+  }
+  p{
+      line-height: 120%;
+      font-size: var(--size-56);    
+  }
+  .btn-row,.logo-bar{
+    &:not(:first-child){
+      margin-top: var(--size-128);
+    }
+  }
+}
+// ─── VIDEO PARALLAX ──────────────────────────────────────────────────────────
+// Video sticks to viewport top; following sections (z-index: 1) scroll over it.
+// For 16:10 source video — adjust max() ratios if a different video AR is used.
+
+.section-video-parallax {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 0;
+  background: #000;
+  overflow: hidden;
+
+  &_inner {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      // object-fit: cover equivalent for iframes (16:10 source)
+      width: max(100vw, 160vh);
+      height: max(62.5vw, 100vh);
+      transform: translate(-50%, -50%);
+      border: 0;
+    }
+  }
+
+  &_placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #000 url('../images/video-placeholder.svg') center / cover no-repeat;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  &.is-playing &_placeholder {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0s 0.8s;
+  }
+}
+
+// All content sections that follow a sticky video must have z-index + solid bg
+// so they stack over the pinned video as the user scrolls.
+.section-approach,
+.section-whatwedo,
+.section-feedback,
+.section-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.section-whatwedo,
+.section-footer {
+  background-color: var(--color-page-bg);
+}
+
+.section-approach{
+  background-color: var(--color-green-dark);
+  padding: var(--size-268) 32px;
+  color: #fff;
+  .title-6{
+    &:not(:last-child){
+      margin-bottom: var(--size-96);
+    }
+  }
+  .title-2{
+    color: inherit;
+    padding-right: 2%;
+  }
+  &_row{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: var(--size-32);
+  }
+  &_text{
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-32);
+    font-size: var(--size-28);
+    line-height: 115%;
+  }
+}
+
+.section-whatwedo{
+  padding: var(--size-128) 32px;
+  text-align: center;
+  .title-6,.title-2{
+    &:not(:last-child){
+      margin-bottom: var(--size-32);
+    }
+  }
+  .subtitle{
+    line-height: 115%;
+    font-size: var(--size-28);
+    margin: 0 auto;
+    width: 60%;
+  }
+  &_row{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    &:not(:first-child){
+      margin-top: var(--size-64);
+    }
+  }
+  &_col{
+    &:first-child{
+      padding-right: var(--size-16);
+      border-right: 1px solid var(--color-border);
+    }
+    &:last-child{
+      padding-left: var(--size-16);
+    }
+    .title-6{
+      &:not(:last-child){
+        margin-bottom: var(--size-24);
+      }
+    }
+  }
+  &_card{
+    border-radius: var(--radius-card);
+    padding: var(--size-48) var(--size-32);
+    background-color: var(--color-gray-bg);
+    &:not(:last-child){
+      margin-bottom: var(--size-24);
+    }
+    .title-4,.separator{
+      &:not(:last-child){
+        margin-bottom: var(--size-24);
+      }
+    }
+    p{
+      font-size: var(--size-24);
+      line-height: 115%;
+      font-style: italic;
+    }
+  }
+  &_innerrow{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: var(--size-32);
+    position: relative;
+    &::before{
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 1px;
+      background-color: var(--color-border);
+      transform: translateX(-50%);
+      left: 50%;
+    }
+  }
+  &_innercol{
+    --bg-color: var(--color-purple-bg);
+    --main-color: var(--color-purple);
+
+    background-color: var(--bg-color);
+    border-radius: var(--radius-card);
+    padding: var(--size-24) var(--size-16);
+    &-icon{
+      width: var(--size-36);
+      display: block;
+      margin:0 auto 12px;
+    }
+    &-top{
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--size-16);
+      margin-bottom: var(--size-16);
+    }
+    .title-5{
+      min-height: var(--size-82);
+    }
+    p{
+      min-height: var(--size-68);
+      line-height: 120%;
+      font-size: var(--size-20);
+      margin-bottom: var(--size-16);
+    }
+    .tag-row{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:6px;
+      .tag{
+        border-radius: var(--radius-pill);
+        background-color: var(--main-color);
+        color: #fff;
+        font-size: var(--size-16);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--size-32);
+        padding: 6px;
+      }
+    }
+    &.yellow{
+      --bg-color: var(--color-yellow-bg);
+    --main-color: var(--color-yellow);
+    }
+    &.blue{
+      --bg-color: var(--color-blue-bg);
+    --main-color: var(--color-blue);
+    }
+    &.green{
+      --bg-color: var(--color-green-bg);
+    --main-color: var(--color-green);
+    }
+  }
+  .btn-row{
+    &:not(:first-child){
+      margin-top: var(--size-64);
+    }
+  }
+}
+.section-footer{
+  text-align: center;
+  padding: var(--size-128);
+  .title-2{
+    margin-inline: auto;
+    width: 60%;
+    &:not(:last-child){
+      margin-bottom: var(--size-36);
+    }
+  }
+  .subtitle{
+    line-height: 115%;
+    font-size: var(--size-28);
+    margin-inline: auto;
+   
+  }
+  .actions-row{
+    position: relative;
+    &:not(:first-child){
+      margin-top: var(--size-128);
+    }
+    .btn-row{
+      position: absolute;
+      transform: translate(-50%,-50%);
+      left: 50%;
+      top: 50%;
+    }
+    .socials-row{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap:6px;
+      &_btn{
+        border-radius: 50%;
+        border: 1px solid var(--color-primary);
+        background-color: var(--color-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color:#fff;
+        width: var(--size-48);
+        height: var(--size-48);
+        transition: all .3s;
+        .icon{
+          width: var(--size-22);
+          height: var(--size-22);
+          
+        }
+        &:hover{
+          background-color: transparent;
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+  .logo-footer{
+    &:not(:first-child){
+      margin-top: var(--size-128);
+    }
+    img{
+      display: block;
+      width: 100%;
+    }
+  }
+  .copy{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap:12px;
+    color: var(--color-primary);
+    font-size: var(--size-20);
+    line-height: 120%;
+    letter-spacing: -0.02em;
+  
+    &:not(:first-child){
+      margin-top: var(--size-128);
+    }
+    a{
+      color: inherit;
+      
+    }
+  }
+}
+.section-feedback{
+  background-color: var(--color-green-dark);
+  color: #fff;
+  padding: var(--size-128);
+  .title-6{
+    margin-bottom: var(--size-24);
+  }
+  .title-3{
+    color:inherit;
+    padding-bottom: var(--size-16);
+    border-bottom: 1px solid rgba(255,255,255,.2);
+  }
+  &_row{
+    display: flex;
+    flex-flow: row wrap;
+    gap:var(--size-20);
+    &:not(:first-child){
+      margin-top: var(--size-48);
+    }
+  }
+  &_quote{
+    width: var(--size-364);
+    max-width: 100%;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-end;
+    position: relative;
+    &:before{
+      content:"“";
+      display: block;
+      top: 0;
+      left:0;
+      color: var(--color-primary);
+      position: absolute;
+      line-height: 115%;
+      font-size:var(--size-80);
+      font-family: var(--font-family-serif);
+      font-weight: 700;
+      font-style:italic;
+    }
+    p{
+      font-family: var(--font-family-serif);
+      line-height: 115%;
+      font-weight: 500;
+      font-style: italic;
+      font-size: var(--size-30);
+    }
+    .auth{
+      color: var(--color-primary);
+      margin-top: var(--size-24);
+      font-weight: 600;
+      line-height: 120%;
+      letter-spacing: 0.06em;
+      font-size: var(--size-16);
+    }
+  }
+  &_video{
+    flex:1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    position: relative;
+  }
+
+  &_placeholder{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #000 url('../images/vide2.jpg') center / cover no-repeat;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  &_video.is-playing &_placeholder{
+    opacity: 0;
+  }
+  .logo-bar{
+    background-color: transparent;
+    
+      margin-top:var(--size-96);
+    
+  }
+}
+
+.section-getintouch {
+  // position/height/z-index/overflow come from .section-video-parallax
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 17 / 9.5;
+  height: auto;
+
+  .section-video-parallax_placeholder {
+    background-image: url('../images/git.jpg');
+  }
+
+  &_btn {
+    position: relative;
+    z-index: 2;
+    width: var(--size-240);
+    height: var(--size-240);
+    border-radius: 50%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--size-24);
+    line-height: 120%;
+    color: var(--color-text);
+    font-family: var(--font-family);
+    padding: var(--size-48);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+@media all and (max-width: 1280px) {
+  .section-hero{
+    p{
+      font-size: 48px;
+    }
+  }
+  .section-feedback{
+
+
+    padding-inline: 96px;
+    .wrap{
+      width: 100%;
+    }
+  }
+}
+@media all and (max-width: 1024px) {
+  // Keep sticky parallax, but height matches 16:10 video instead of 100vh
+  .section-video-parallax {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    &.section-getintouch{
+      aspect-ratio: 17 / 9.5;
+    }
+    &_inner iframe {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform: none;
+    }
+  }
+
+  .section-hero{
+    .logo-wrap{
+      margin-bottom: 96px;
+    }
+    .btn-row,.logo-bar{
+      &:not(:first-child){
+        margin-top: 96px;
+      }
+    }
+  }
+  .section-approach{
+    padding-block: 136px;
+    .title-2{
+      padding-right: 11%;
+    }
+    &_text{
+      font-size: 24px;
+    }
+  }
+  .section-whatwedo{
+    .subtitle{
+      font-size: 24px;
+      width: 70%;
+    }
+    &_card{
+      p{
+        font-size: 20px;
+      }
+    }
+    &_innercol{
+      padding-inline: 12px;
+      .title-5{
+        min-height: 74px;
+      }
+      p{
+        font-size: 18px;
+      }
+      .tag-row{
+      
+        .tag{
+          padding: 1px;
+        }
+      }
+     
+    }
+  }
+  .section-footer{
+    text-align: center;
+    padding: 64px 32px;
+    .title-2{
+      width: 90%;
+    }
+
+  }
+  .section-feedback{
+    padding-inline: 32px;
+    &_quote{
+      align-items: center;
+      p{
+        font-size: 20px;
+      }
+    
+    }
+  }
+}
+@media all and (max-width: 834px) {
+  .section-hero{
+    p{
+      font-size: 42px;
+    }
+  }
+  .section-approach{
+    padding-block: 116px;
+    text-align: center;
+    .title-2{
+      padding-right: 0;
+      &:not(:last-child){
+        margin-bottom: 32px;
+      }
+    }
+    &_row{
+      display: block;
+    }
+  }
+  .section-whatwedo{
+    .subtitle{
+      width: 85%;
+    }
+    &_row{
+      display: block;
+
+    }
+    &_col{
+      padding-inline: 0 !important;
+      &:not(:last-child){
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--color-border);
+        border-right: none;
+      }
+    }
+    &_card{
+      p{
+        font-size: 20px;
+      }
+    }
+
+  }
+  .section-feedback{
+    &_row{
+      display: block;
+      &:not(:first-child){
+        margin-top: 12px;
+      }
+     
+    
+    }
+    &_quote{
+      margin-bottom: 36px;
+      padding-top: 90px;
+    }
+    .logo-bar{
+      margin-top: 72px;
+    }
+  }
+  .section-getintouch {
+    .section-video-parallax_placeholder {
+      background-image: url('../images/git-mobile.jpg');
+    }
+    &_btn {
+      width: 190px;
+      height: 190px;
+      font-size: 20px;
+      padding: 24px;
+    }
+  }
+}
+@media all and (max-width: 660px) {
+ 
+
+  .section-hero{
+    padding-inline: 24px;
+    p{
+      font-size: 28px;
+    }
+  }
+  .section-approach{
+    padding: 128px 24px;
+  }
+  .section-whatwedo{
+    padding-inline: 24px;
+    .subtitle{
+      width: 100%;
+    }
+
+    .tag-row{
+      display: flex;
+      flex-flow: column;
+    }
+
+  }
+
+  .section-footer{
+    padding-inline: 24px;
+    .title-2{
+      width: 100%;
+    }
+    .subtitle{
+      font-size: 20px;
+    }
+    .actions-row{
+      
+      .btn-row{
+        position: relative;
+        transform: unset;
+        left: unset;
+        top: unset;
+      }
+      .socials-row{
+        justify-content: center;
+        &:not(:first-child){
+          margin-top: 64px;
+        }
+        
+      }
+    }
+  
+    .copy{
+      flex-flow: column;
+      gap:12px;
+    
+    }
+  }
+
+  .section-feedback{
+    padding: 72px 24px;
+    &_quote{
+      margin-bottom: 20px;
+    }
+    .logo-bar{
+      margin-top: 64px;
+    }
+  }
+  .section-getintouch {
+    .section-video-parallax_placeholder {
+      background-image: url('../images/git-mobile.jpg');
+    }
+    &_btn {
+      width: 155px;
+      height: 155px;
+      font-size: 16px;
+      padding: 6px;
+    }
+  }
+}
+@media all and (max-width: 420px) {
+  .section-whatwedo{
+    .subtitle{
+      width: 100%;
+    }
+
+    .tag-row{
+      display: grid;
+    }
+    &_innerrow{
+      display: flex;
+      flex-flow: column;
+      gap:16px;
+      &:before{
+        display: none;
+      }
+    }
+    &_innercol{
+      p{
+        min-height: 44px;
+      }
+    }
+
+  }
+}
+@media all and (max-width: 380px) {
+  .section-hero,.section-approach,.section-whatwedo{
+    padding:72px 20px;
+    
+  }
+  .section-footer,.section-feedback{
+    padding-inline: 20px;
+  }
+
+}

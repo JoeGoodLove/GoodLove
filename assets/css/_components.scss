@@ -1,0 +1,163 @@
+// ─── BUTTON ──────────────────────────────────────────────────────────────────
+
+.btn {
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  position: relative;
+  text-align: center;
+
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all .3s;
+  font-family: var(--font-family);
+
+  font-size: var(--size-20);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--size-24);
+  min-height: var(--size-48);
+  min-width: var(--size-224);
+  color: #fff;
+  background-color: var(--color-primary);
+  letter-spacing: -0.02em;
+  .icon-arrow {
+    width: var(--size-25);
+    height: var(--size-22);
+    transition: transform .3s;
+    transform: translateX(0);
+  }
+  &:hover{
+    color: var(--color-primary);
+    background-color: transparent;
+    .icon-arrow{
+      transform: translateX(5px);
+    }
+  }
+}
+.btn-outline{
+  @extend .btn;
+  background-color: transparent;
+  color: var(--color-primary);
+  &:hover{
+    color: #fff;
+    background-color: var(--color-primary);
+  }
+}
+.btn-row{
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ gap:var(--size-32);
+}
+.separator{
+  text-align: center;
+  &:not(:last-child){
+    margin-bottom: var(--size-32);
+  }
+  &::before{
+    content: "";
+    display: inline-block;
+    background-image: url(../images/star.svg);
+    width: 14px;
+    height: 18px;
+    background-position: center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+}
+.logo-bar{
+  background-color: var(--color-pink-light);
+  padding: 10px var(--size-24);
+  overflow: hidden;
+  &_inner{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--size-32);
+  }
+  
+}
+
+@media (max-width: 1024px) {
+  .logo-bar{
+    padding: 18px 24px;
+    
+    &_inner{
+      display: grid;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      align-items: center;
+      justify-items: start;
+      row-gap: 24px;
+      column-gap: 32px;
+      
+
+      > img:nth-child(1)  { order: 1; }
+      > img:nth-child(2)  { order: 3; }
+      > img:nth-child(3)  { order: 5; }
+      > img:nth-child(4)  { order: 7; }
+      > img:nth-child(5)  { order: 9; }
+      > img:nth-child(6)  { order: 11; }
+      > img:nth-child(7)  { order: 13; }
+      > img:nth-child(8)  { order: 20; }
+      > img:nth-child(9)  { order: 17; }
+      > img:nth-child(10) { order: 19; }
+      > img:nth-child(11) { order: 2; }
+      > img:nth-child(12) { order: 4; }
+      > img:nth-child(13) { order: 6; }
+      > img:nth-child(14) { order: 15; }
+      > img:nth-child(15) { order: 8; }
+      > img:nth-child(16) { order: 10; }
+      > img:nth-child(17) { order: 12; }
+      > img:nth-child(18) { order: 14; }
+      > img:nth-child(19) { order: 16; }
+      > img:nth-child(20) { order: 18; }
+      > img:nth-child(21) { order: 21; }
+    }
+  }
+  
+}
+@media all and (max-width: 660px) {
+  .btn-row{
+    flex-direction: column;
+    gap:16px;
+   }
+  .logo-bar {
+    &_inner {
+      grid-template-rows: repeat(3, auto);
+      justify-items: start;
+
+      // Row 1: atomico kinfolk aibidia accountable truetribe aplo luzmo
+      // Row 2: citalid hg-catalyst FoundersForumGroup unwritten reframe standing-ovation popp
+      // Row 3: borderless colbe green-light trint frst greenhouse 2100venture
+      // order fills col-by-col (3 rows): 1,2,3 = col1; 4,5,6 = col2; etc.
+      > img:nth-child(1)  { order: 1; }
+      > img:nth-child(2)  { order: 4; }
+      > img:nth-child(3)  { order: 7; }
+      > img:nth-child(4)  { order: 10; }
+      > img:nth-child(5)  { order: 13; }
+      > img:nth-child(6)  { order: 16; }
+      > img:nth-child(7)  { order: 19; }
+      > img:nth-child(8)  { order: 2; }
+      > img:nth-child(9)  { order: 5; }
+      > img:nth-child(10) { order: 8; }
+      > img:nth-child(11) { order: 11; }
+      > img:nth-child(12) { order: 14; }
+      > img:nth-child(13) { order: 17; }
+      > img:nth-child(14) { order: 20; }
+      > img:nth-child(15) { order: 3; }
+      > img:nth-child(16) { order: 6; }
+      > img:nth-child(17) { order: 9; }
+      > img:nth-child(18) { order: 12; }
+      > img:nth-child(19) { order: 15; }
+      > img:nth-child(20) { order: 18; }
+      > img:nth-child(21) { order: 21; }
+    }
+  }
+}
